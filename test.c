@@ -30,7 +30,8 @@ void push(stack *s, int val)
 		printf("stak overflow !!!");
 		return ;
 	}
-	(s->arr)[s->top + 1] = val;
+	s->top++;
+	(s->arr)[s->top] = val;
 	
 }
 
@@ -41,7 +42,7 @@ int pop(stack *s)
 		printf("stack undeflow");
 		return -1;
 	}
-	return s->arr[--s->top];
+	return s->arr[s->top];
 	
 }
 int peek(stack *s)
@@ -65,7 +66,7 @@ int isFull(stack *s)
 int main()
 {
 	stack *s = create_stack(5);
-	push(s,1);
+	push(s,14);
 	push(s,2);
 	push(s,3);
 	push(s,4);
@@ -77,5 +78,11 @@ int main()
 		printf("%d->",s->arr[i]);
 		i++;
 	}
-	
+	printf("\n pop : %d\n",pop(s));
+	i = 0;
+	while (i < (s->top + 1))
+	{
+		printf("%d->",s->arr[i]);
+		i++;
+	}
 }
