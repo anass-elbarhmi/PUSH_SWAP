@@ -17,3 +17,8 @@ void swap(t_stack *a)
 	tmp->next = tmp->next->next;
 	a->top->next = tmp;
 }
+void ss(t_stack *a, t_stack *b)
+{
+	swap(a);
+	swap(b);
+}

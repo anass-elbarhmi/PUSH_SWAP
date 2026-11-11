@@ -100,16 +100,23 @@ void print_stack(t_stack *st)
 
 int main()
 {
-	t_stack *stack;
+	t_stack *a;
+	t_stack *b;
 
-	stack = create_stack();
-	add_back(stack, create_node(1));
-	add_back(stack, create_node(2));
-	add_back(stack, create_node(3));
-	add_back(stack, create_node(4));
-	add_back(stack, create_node(5));
-	swap(stack);
+	a = create_stack();
+	b = create_stack();
+	add_back(a, create_node(1));
+	add_back(a, create_node(2));
+	add_back(a, create_node(3));
+	
+	add_back(b, create_node(5));
+	add_back(b, create_node(6));
+	add_back(b, create_node(7));
+	
+	ss(a,b);
 
-	print_stack(stack);
+	print_stack(a);
+	printf("\n");
+	print_stack(b);
 }
 
