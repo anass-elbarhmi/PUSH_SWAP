@@ -2,17 +2,6 @@
 #include <stdlib.h>
 #include "push_swap.h"
 
-typedef struct s_node
-{
-	int value;
-	struct s_node *next;
-}	t_node;
-
-typedef struct s_stack
-{
-	t_node *top;
-	int size;
-}	t_stack;
 
 t_stack *create_stack()
 {
@@ -108,16 +97,34 @@ void print_stack(t_stack *st)
 	printf("NULL");
 	
 }
+void swap(t_stack *a)
+{
+	if (!a)
+	{
+		return ;
+	}
+	if (a->size < 2)
+	{
+		return ;
+	}
+	t_node *tmp;
+
+	tmp = a->top;
+	a->top = a->top->next;
+	tmp->next = tmp->next->next;
+	a->top->next = tmp;
+}
 int main()
 {
 	t_stack *stack;
 
 	stack = create_stack();
-	//add_back(stack, create_node(1));
-	//add_back(stack, create_node(2));
-	//add_back(stack, create_node(3));
-	//add_back(stack, create_node(4));
-	//add_back(stack, create_node(5));
+	add_back(stack, create_node(1));
+	add_back(stack, create_node(2));
+	add_back(stack, create_node(3));
+	add_back(stack, create_node(4));
+	add_back(stack, create_node(5));
+	swap(stack);
 	print_stack(stack);
 }
 
