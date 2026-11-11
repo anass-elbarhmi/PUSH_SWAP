@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 
 typedef struct s_node
@@ -87,5 +88,29 @@ void	free_stack(t_stack *stack)
 	}
 	free(init_stack);
 }
+void print_stack(t_stack *st)
+{
+	t_node *tmp;
 
+	tmp = st->top;
+	while (tmp)
+	{
+		printf("%d\n",tmp->value);
+		tmp = tmp->next;
+	}
+	printf("NULL");
+	
+}
+int main()
+{
+	t_stack *stack;
+
+	stack = create_stack();
+	add_back(stack, create_node(1));
+	add_back(stack, create_node(2));
+	add_back(stack, create_node(3));
+	add_back(stack, create_node(4));
+	add_back(stack, create_node(5));
+	print_stack(stack);
+}
 
