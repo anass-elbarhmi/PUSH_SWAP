@@ -97,23 +97,7 @@ void print_stack(t_stack *st)
 	printf("NULL");
 	
 }
-void swap(t_stack *a)
-{
-	if (!a)
-	{
-		return ;
-	}
-	if (a->size < 2)
-	{
-		return ;
-	}
-	t_node *tmp;
 
-	tmp = a->top;
-	a->top = a->top->next;
-	tmp->next = tmp->next->next;
-	a->top->next = tmp;
-}
 int main()
 {
 	t_stack *stack;
@@ -125,6 +109,7 @@ int main()
 	add_back(stack, create_node(4));
 	add_back(stack, create_node(5));
 	swap(stack);
+
 	print_stack(stack);
 }
 

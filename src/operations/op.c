@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void sa(t_stack *a,t_stack *b)
+void swap(t_stack *a)
 {
 	if (!a)
 	{
@@ -14,5 +14,6 @@ void sa(t_stack *a,t_stack *b)
 
 	tmp = a->top;
 	a->top = a->top->next;
+	tmp->next = tmp->next->next;
 	a->top->next = tmp;
 }
