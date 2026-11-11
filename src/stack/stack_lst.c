@@ -92,6 +92,12 @@ void print_stack(t_stack *st)
 {
 	t_node *tmp;
 
+	if (st->size == 0)
+	{
+		printf("empty stack !");
+		return ;
+	}
+	
 	tmp = st->top;
 	while (tmp)
 	{
@@ -106,11 +112,11 @@ int main()
 	t_stack *stack;
 
 	stack = create_stack();
-	add_back(stack, create_node(1));
-	add_back(stack, create_node(2));
-	add_back(stack, create_node(3));
-	add_back(stack, create_node(4));
-	add_back(stack, create_node(5));
+	//add_back(stack, create_node(1));
+	//add_back(stack, create_node(2));
+	//add_back(stack, create_node(3));
+	//add_back(stack, create_node(4));
+	//add_back(stack, create_node(5));
 	print_stack(stack);
 }
 
