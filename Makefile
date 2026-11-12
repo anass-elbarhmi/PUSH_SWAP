@@ -6,6 +6,7 @@ RM = rm -f
 SRCS = src/stack/stack_lst.c \
 		src/operations/op.c \
 		src/parsing/parse_args.c \
+		src/helpers.c \
 		src/main.c
 		
 OBJS = $(SRCS:.c=.o)
@@ -16,7 +17,7 @@ $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) 
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -I. -c $< -o $@		
+	$(CC) $(CFLAGS) -I. -c $< -o $@
 
 clean:
 	$(RM) $(OBJS)

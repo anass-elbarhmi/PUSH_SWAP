@@ -135,22 +135,22 @@ void print_stack(t_stack *st)
 	printf("NULL");
 	
 }
-int main()
-{
-	t_stack *a;
-	t_stack *b;
+//int main()
+//{
+//	t_stack *a;
+//	t_stack *b;
 	
-	a = create_stack();
-	b = create_stack();
-	add_back(a, create_node(5));
-	add_back(a, create_node(8));
+//	a = create_stack();
+//	b = create_stack();
+//	add_back(a, create_node(5));
+//	add_back(a, create_node(8));
 	
 	
 	
-	pb(a,b);
-	pa(a,b);
-	print_stack(a);
-	printf("\n\n");
-	print_stack(b);
-}
+//	pb(a,b);
+//	pa(a,b);
+//	print_stack(a);
+//	printf("\n\n");
+//	print_stack(b);
+//}
 
