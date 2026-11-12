@@ -23,12 +23,20 @@ void add_back(t_stack *stack, t_node *new_node);
 void free_stack(t_stack *stack);
 void print_stack(t_stack *st);
 t_node *stack_last(t_stack *stack);
+t_node *bfr_last(t_stack *stack);
 
 //operations
-void swap(t_stack *a);
+void sa(t_stack *a);
+void sb(t_stack *b);
 void ss(t_stack *a, t_stack *b);
 void pa(t_stack *a, t_stack *b);
 void pb(t_stack *a, t_stack *b);
+void ra(t_stack *a);
+void rb(t_stack *a);
+void rr(t_stack *a, t_stack *b);
+void rra(t_stack *a);
+void rrb(t_stack *b);
+void rrr(t_stack *a, t_stack *b);
 
 
 #endif

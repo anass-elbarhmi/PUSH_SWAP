@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void swap(t_stack *a)
+void sa(t_stack *a)
 {
 	if (!a)
 	{
@@ -16,6 +16,23 @@ void swap(t_stack *a)
 	a->top = a->top->next;
 	tmp->next = tmp->next->next;
 	a->top->next = tmp;
+}
+void sb(t_stack *b)
+{
+	if (!b)
+	{
+		return ;
+	}
+	if (b->size < 2)
+	{
+		return ;
+	}
+	t_node *tmp;
+
+	tmp = b->top;
+	b->top = b->top->next;
+	tmp->next = tmp->next->next;
+	b->top->next = tmp;
 }
 void ss(t_stack *a, t_stack *b)
 {
@@ -36,18 +53,85 @@ void pb(t_stack *a, t_stack *b)
 	a->top = a->top->next;
 	add_front(b,tmp);
 }
-void r(t_stack *stack)
+void ra(t_stack *a)
 {
 	t_node *tmp;
 	t_node *last;
 
-	if (stack->size < 2)
+	if (a->size < 2)
 	{
 		return ;
 	}
-	tmp = stack->top;
-	last = stack_last(stack);
-	stack->top = stack->top->next;
+	tmp = a->top;
+	last = stack_last(a);
+	a->top = a->top->next;
 	last->next = tmp;
 	tmp->next = NULL;
+}
+void rb(t_stack *b)
+{
+	t_node *tmp;
+	t_node *last;
+
+	if (b->size < 2)
+	{
+		return ;
+	}
+	tmp = b->top;
+	last = stack_last(b);
+	b->top = b->top->next;
+	last->next = tmp;
+	tmp->next = NULL;
+}
+void rr(t_stack *a, t_stack *b)
+{
+	ra(a);
+	rb(b);
+}
+void rra(t_stack *a)
+{
+	t_node *tmp;
+	t_node *last;
+	t_node *before_last;
+
+	if (!a)
+	{
+		return ;
+	}
+	last = stack_last(a);
+	before_last = bfr_last(a);
+	if (!last || !before_last)
+	{
+		return ;
+	}
+	tmp = a->top;
+	a->top = last;
+	before_last->next = NULL;
+	last->next = tmp;
+}
+void rrb(t_stack *b)
+{
+	t_node *tmp;
+	t_node *last;
+	t_node *before_last;
+
+	if (!b)
+	{
+		return ;
+	}
+	last = stack_last(b);
+	before_last = bfr_last(b);
+	if (!last || !before_last)
+	{
+		return ;
+	}
+	tmp = b->top;
+	b->top = last;
+	before_last->next = NULL;
+	last->next = tmp;
+}
+void rrr(t_stack *a, t_stack *b)
+{
+	rra(a);
+	rrb(b);
 }
