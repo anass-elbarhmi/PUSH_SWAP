@@ -36,3 +36,18 @@ void pb(t_stack *a, t_stack *b)
 	a->top = a->top->next;
 	add_front(b,tmp);
 }
+void r(t_stack *stack)
+{
+	t_node *tmp;
+	t_node *last;
+
+	if (stack->size < 2)
+	{
+		return ;
+	}
+	tmp = stack->top;
+	last = stack_last(stack);
+	stack->top = stack->top->next;
+	last->next = tmp;
+	tmp->next = NULL;
+}

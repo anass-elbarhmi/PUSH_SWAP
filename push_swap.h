@@ -1,6 +1,7 @@
 #ifndef PUSH_SWAP_H
 #define PUSH_SWAP_H
 
+#include <stdlib.h>
 typedef struct s_node
 {
 	int value;
@@ -20,6 +21,7 @@ void add_front(t_stack *stack, t_node *new_node);
 void add_back(t_stack *stack, t_node *new_node);
 void free_stack(t_stack *stack);
 void print_stack(t_stack *st);
+t_node *stack_last(t_stack *stack);
 
 //operations
 void swap(t_stack *a);
