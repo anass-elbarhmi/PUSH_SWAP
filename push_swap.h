@@ -12,6 +12,7 @@ typedef struct s_stack
 {
 	t_node *top;
 	int size;
+	int operations[11];
 }	t_stack;
 
 //stack functions
