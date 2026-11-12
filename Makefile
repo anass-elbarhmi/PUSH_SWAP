@@ -5,6 +5,7 @@ RM = rm -f
 
 SRCS = src/stack/stack_lst.c \
 		src/operations/op.c \
+		src/parsing/parse_args.c \
 		src/main.c
 		
 OBJS = $(SRCS:.c=.o)
