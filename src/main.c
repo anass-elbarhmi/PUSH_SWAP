@@ -7,6 +7,6 @@ int main(int argc, char **argv)
 
 	stack = parse_to_stack(argc,argv);
 	print_stack(stack);
-	printf("\ndisorder : %.2f",disorder(stack));
+	printf("\ndisorder : %.2f",disorder(stack)); //hhhhhhhh
 
 }
