@@ -30,7 +30,7 @@ void selection_sort(t_stack *a)
 	t_node *tmp_node;
 	t_node *min_node;
 	
-	if (!a || (is_sorted(a) == 0))
+	if (!a || (is_sorted(a) == 1))
 		return ;
 	b = create_stack();
 	if (!b)
