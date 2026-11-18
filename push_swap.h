@@ -47,6 +47,9 @@ int	ft_atoi(const char *nptr);
 //disorder
 float disorder(t_stack *stack);
 
+//algorithms
+void selection_sort(t_stack *stack);
+
 
 #endif
 
