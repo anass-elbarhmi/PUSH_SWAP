@@ -1,5 +1,6 @@
 #include "push_swap.h"
 
+//not the final version yet
 void selection_sort(t_stack *a)
 {
 	//int size;
