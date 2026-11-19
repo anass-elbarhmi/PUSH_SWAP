@@ -72,6 +72,43 @@ t_stack *parse_to_stack(int argc, char **argv)
 	}
 	return stack;
 }
+int parse_argument(char *arg, t_stack *stack,)
+{
+	char **p;
+	t_node *node;
+	int count_wrds;
+	count_wrds = ft_count_words(arg, ' ');
+	p = ft_split(arg, ' ');
+	if (!p)
+	{
+		free_stack(stack);
+		return NULL;
+	}
+
+	j = 0;
+	while (p[j])
+	{
+		if (append_number(stack, p[j], &val))
+		{
+			node = create_node(val);
+			if (!node)
+			{
+				free_stack(stack);
+				ft_free(p, count_wrds);
+				return NULL;
+			}
+			else
+				add_back(stack, node);
+		}
+		else
+		{
+			free_stack(stack);
+			ft_free(p, count_wrds);
+			return NULL;
+		}
+		j++;
+	}
+}
 int append_number(t_stack *stack, char *arg, int *value)
 {
 	if (!parse_integer(arg, value))
@@ -95,14 +132,14 @@ int parse_integer(char *arg, int *value)
 	{
 		return 0;
 	}
-	
+
 	if (arg[i] == '-' || arg[i] == '+')
 	{
-		if (!(arg[i+1] >= '0' && arg[i+1] <= '9'))
+		if (!(arg[i + 1] >= '0' && arg[i + 1] <= '9'))
 		{
 			return 0;
 		}
-		
+
 		i++;
 	}
 	while (arg[i])
