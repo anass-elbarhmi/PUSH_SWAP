@@ -9,11 +9,11 @@ int main(int argc, char **argv)
 	if (!stack)
 	{
 		printf("error !!!");
-		return ;
+		return 0;
 	}
-	
 	selection_sort(stack);
 	print_stack(stack);
 	printf("\ndisorder : %.2f",disorder(stack)); //hhhhhhhh
 
 }
+// ./push_swap "9 3 2 6 1" 20 33 12

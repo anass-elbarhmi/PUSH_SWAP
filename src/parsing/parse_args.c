@@ -4,7 +4,9 @@
 t_stack *parse_to_stack(int argc, char **argv)
 {
 	t_stack *stack;
+	char **p;
 	int i;
+	int j;
 	int val;
 
 	i = 1;
@@ -13,25 +15,36 @@ t_stack *parse_to_stack(int argc, char **argv)
 		return NULL;
 	while (i < argc)
 	{
-		if (append_number(argv[i], &val))
+		p = ft_split(argv[i], ' ');
+		while (p[j])
 		{
-			add_back(stack, create_node(val));
-		}
-		else
-		{
-			free_stack(stack);
-			return NULL;
+			
+			if (append_number(stack, p[j], &val))
+			{
+				add_back(stack, create_node(val));
+			}
+			else
+			{
+				free_stack(stack);
+				return NULL;
+			}
+			j++;
 		}
 		i++;
 	}
 	return stack;
 }
-int append_number(char *arg, int *value)
+int append_number(t_stack *stack, char *arg, int *value)
 {
 	if (!parse_integer(arg, value))
 	{
 		return 0;
 	}
+	if (has_duplicate(stack, *value))
+	{
+		return 0;
+	}
+	
 	return 1;
 }
 int parse_integer(char *arg, int *value)
@@ -49,4 +62,19 @@ int parse_integer(char *arg, int *value)
 	}
 	*value = ft_atoi(arg);
 	return 1;
+}
+int has_duplicate(t_stack *stack,int value)
+{
+	t_node *tmp;
+
+	tmp = stack->top;
+	while (tmp)
+	{
+		if (tmp->value == value)
+		{
+			return 1;
+		}
+		tmp = tmp->next;
+	}
+	return 0;
 }
