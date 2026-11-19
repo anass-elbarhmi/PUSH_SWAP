@@ -16,6 +16,12 @@ t_stack *parse_to_stack(int argc, char **argv)
 	while (i < argc)
 	{
 		p = ft_split(argv[i], ' ');
+		if (!p)
+		{
+			return NULL;
+		}
+		
+		j = 0;
 		while (p[j])
 		{
 			
