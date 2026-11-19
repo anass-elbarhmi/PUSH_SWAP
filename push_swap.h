@@ -40,6 +40,8 @@ void rrr(t_stack *a, t_stack *b);
 
 //parsing
 t_stack *parse_to_stack(int argc, char **argv);
+int append_number(char *arg, int *value);
+int parse_integer(char *arg, int *value);
 
 //helpers
 int	ft_atoi(const char *nptr);
