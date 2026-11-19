@@ -98,7 +98,7 @@ int parse_integer(char *arg, int *value)
 	i = 0;
 	if (arg[i] == '-' || arg[i] == '+')
 	{
-		if (!(arg[i] >= '0' && arg[i] <= '9'))
+		if (!(arg[i+1] >= '0' && arg[i+1] <= '9'))
 		{
 			return 0;
 		}
@@ -114,11 +114,11 @@ int parse_integer(char *arg, int *value)
 		i++;
 	}
 	result = ft_atoi(arg);
-	if (result > INT_MAX || result < INT_MIN)
+	if (!(result <= INT_MAX && result >= INT_MIN))
 	{
 		return 0;
 	}
-	*value = (int)ft_atoi(arg);
+	*value = result
 	return 1;
 }
 int has_duplicate(t_stack *stack, int value)
