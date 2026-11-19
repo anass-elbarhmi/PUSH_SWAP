@@ -23,11 +23,6 @@ t_stack *parse_to_stack(int argc, char **argv)
 	{
 		j = 0;
 		len = 0;
-		if (argv[i][0] == '\0')
-		{
-			free_stack(stack);
-			return NULL;
-		}
 		while (argv[i][j])
 		{
 			if ((argv[i][j] >= 9 && argv[i][j] <= 13) || argv[i][j] == ' ')
@@ -96,6 +91,11 @@ int parse_integer(char *arg, int *value)
 	long long result;
 
 	i = 0;
+	if (arg[0] == '\0')
+	{
+		return 0;
+	}
+	
 	if (arg[i] == '-' || arg[i] == '+')
 	{
 		if (!(arg[i+1] >= '0' && arg[i+1] <= '9'))
@@ -118,7 +118,7 @@ int parse_integer(char *arg, int *value)
 	{
 		return 0;
 	}
-	*value = result
+	*value = result;
 	return 1;
 }
 int has_duplicate(t_stack *stack, int value)
