@@ -93,10 +93,16 @@ int append_number(t_stack *stack, char *arg, int *value)
 int parse_integer(char *arg, int *value)
 {
 	int i;
+	long long result;
 
 	i = 0;
 	if (arg[i] == '-' || arg[i] == '+')
 	{
+		if (!(arg[i] >= '0' && arg[i] <= '9'))
+		{
+			return 0;
+		}
+		
 		i++;
 	}
 	while (arg[i])
@@ -107,7 +113,12 @@ int parse_integer(char *arg, int *value)
 		}
 		i++;
 	}
-	*value = ft_atoi(arg);
+	result = ft_atoi(arg);
+	if (result > INT_MAX || result < INT_MIN)
+	{
+		return 0;
+	}
+	*value = (int)ft_atoi(arg);
 	return 1;
 }
 int has_duplicate(t_stack *stack, int value)
