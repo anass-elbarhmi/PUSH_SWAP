@@ -25,7 +25,7 @@ int	ft_atoi(const char *nptr)
 	return ((int)(result * signe));
 }
 
-static size_t	ft_count_words(char const *s, char sep)
+size_t	ft_count_words(char const *s, char sep)
 {
 	size_t	i;
 	size_t	count;
@@ -51,7 +51,7 @@ static size_t	ft_count_words(char const *s, char sep)
 	return (count);
 }
 
-static char	**ft_free(char **p, size_t i)
+char	**ft_free(char **p, size_t i)
 {
 	while (i > 0)
 	{
