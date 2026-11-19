@@ -28,7 +28,7 @@ t_stack *parse_to_stack(int argc, char **argv)
 }
 int append_number(char *arg, int *value)
 {
-	if (!parse_integer(arg, &value))
+	if (!parse_integer(arg, value))
 	{
 		return 0;
 	}
