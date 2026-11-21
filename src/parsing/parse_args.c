@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-// experimental version only
+// experimental version only (almost done :norminette and organazing needed )
 t_stack *parse_to_stack(int argc, char **argv, t_options *options)
 {
 	t_stack *stack;
