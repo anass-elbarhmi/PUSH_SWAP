@@ -1,7 +1,7 @@
 #include "push_swap.h"
 
 // experimental version only
-t_stack *parse_to_stack(int argc, char **argv)
+t_stack *parse_to_stack(int argc, char **argv, t_options *options)
 {
 	t_stack *stack;
 	int i;
@@ -16,10 +16,13 @@ t_stack *parse_to_stack(int argc, char **argv)
 	stack = create_stack();
 	if (!stack)
 		return NULL;
+	select_flags(argv, &i, options);
 	while (i < argc)
 	{
 		j = 0;
 		len = 0;
+		select_flags(argv, &i, options);
+
 		while (argv[i][j])
 		{
 			if ((argv[i][j] >= 9 && argv[i][j] <= 13) || argv[i][j] == ' ')
@@ -28,7 +31,7 @@ t_stack *parse_to_stack(int argc, char **argv)
 			}
 			j++;
 		}
-		if (len == j || !parse_argument(argv[i], stack, &val)) 
+		if (len == j || !parse_argument(argv[i], stack, &val))
 		{
 			free_stack(stack);
 			return NULL;
@@ -36,6 +39,74 @@ t_stack *parse_to_stack(int argc, char **argv)
 		i++;
 	}
 	return stack;
+}
+void select_flags(char **argv, int *i, t_options *options)
+{
+	if (ft_strcmp(argv[1], "--simple") == 0)
+	{
+		(*i)++;
+		options->strategy = SIMPLE;
+		if (ft_strcmp(argv[2], "--bench") == 0)
+		{
+			(*i)++;
+			options->bench = 1;
+		}
+	}
+	else if (ft_strcmp(argv[1], "--medium") == 0)
+	{
+		(*i)++;
+		options->strategy = MEDIUM;
+		if (ft_strcmp(argv[2], "--bench") == 0)
+		{
+			(*i)++;
+			options->bench = 1;
+		}
+	}
+	else if (ft_strcmp(argv[1], "--complex") == 0)
+	{
+		(*i)++;
+		options->strategy = COMPLEX;
+		if (ft_strcmp(argv[2], "--bench") == 0)
+		{
+			(*i)++;
+			options->bench = 1;
+		}
+	}
+	else if (ft_strcmp(argv[1], "--standard") == 0)
+	{
+		(*i)++;
+		options->strategy = ADAPTIVE;
+		if (ft_strcmp(argv[2], "--bench") == 0)
+		{
+			(*i)++;
+			options->bench = 1;
+		}
+	}
+	else if (ft_strcmp(argv[1], "--bench") == 0)
+	{
+		(*i)++;
+		options->bench = 1;
+		if(ft_strcmp(argv[2], "--simple") == 0)
+		{
+			(*i)++;
+			options->strategy = SIMPLE;
+		}
+		else if (ft_strcmp(argv[2], "--medium") == 0)
+		{
+			(*i)++;
+			options->strategy = MEDIUM;
+		}
+		else if (ft_strcmp(argv[2], "--complex") == 0)
+		{
+			(*i)++;
+			options->strategy = COMPLEX;
+		}
+		else if (ft_strcmp(argv[2], "--standard") == 0)
+		{
+			(*i)++;
+			options->strategy = ADAPTIVE;
+		}
+	}
 }
 int parse_argument(char *arg, t_stack *stack, int *val)
 {
@@ -77,7 +148,6 @@ int parse_tokens(char *p, t_stack *stack, int *val)
 		{
 			add_back(stack, node);
 			return 1;
-			
 		}
 	}
 	return 0;
