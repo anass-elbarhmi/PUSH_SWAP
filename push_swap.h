@@ -2,7 +2,10 @@
 #define PUSH_SWAP_H
 
 #include <stdlib.h>
+#include <unistd.h>
 #include <limits.h>
+#include <stdarg.h>
+
 
 typedef struct s_node
 {
@@ -26,6 +29,17 @@ void free_stack(t_stack *stack);
 void print_stack(t_stack *st);
 t_node *stack_last(t_stack *stack);
 t_node *bfr_last(t_stack *stack);
+
+//printf functions
+//ft_printf functions
+int	ft_print_char(char c);
+int	ft_print_hexa(unsigned long hex, char conversion);
+int	ft_print_point(void *p);
+int	ft_print_sign(void);
+int	ft_print_string(char *str);
+int	ft_print_digit(int nb);
+int	ft_print_uns_digit(unsigned int nb);
+int	ft_printf(const char *format, ...);
 
 //operations
 void sa(t_stack *a);
