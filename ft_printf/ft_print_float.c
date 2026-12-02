@@ -1,78 +1,38 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_float.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ael-barh <ael-barh@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 18:45:37 by moslaoui          #+#    #+#             */
+/*   Updated: 2026/12/01 10:07:00 by ael-barh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	print_sign(void)
+int	ft_print_float(double f, int fd)
 {
-	return (write(1, "-", 1));
-}
+	int	n;
+	int	count1;
+	int	count2;
+	int	count3;
 
-static int	print_dot(void)
-{
-	return (write(1, ".", 1));
-}
-
-static int	print_rest(double n, int rep)
-{
-	int		nb;
-	int		count;
-	char	c;
-
-	count = 0;
-	while (rep > 0)
+	count1 = 0;
+	count2 = 0;
+	count3 = 0;
+	if (f < 0)
 	{
-		n *= 10;
-		nb = (int)(n + 0.000000001);
-		c = nb + '0';
-		if (write(1, &c, 1) == -1)
-			return (-1);
-		n -= nb;
-		count++;
-		rep--;
+		write(fd, "-", 1);
+		f = -f;
 	}
-	return (count);
-}
-
-int	ft_print_float(double nbr, int rep)
-{
-	int	count;
-	int	written;
-	int	num;
-
-	if (rep < 0)
+	n = (int)(f * 100 + 0.5);
+	count1 += ft_print_digit(n / 100, fd);
+	if (write(1, ".", 1) == -1)
 		return (-1);
-	if (rep > 2)
-		rep = 2;
-	if (!(nbr > (double)INT_MIN && nbr < (double)INT_MAX - 1))
-		return (-1);
-	count = 0;
-	if (nbr < 0)
-	{
-		nbr = -nbr;
-		written = print_sign();
-		if (written == -1)
-			return (-1);
-		count += written;
-	}
-	if (rep == 2)
-		nbr += 0.005;
-	else if (rep == 1)
-		nbr += 0.05;
-	else
-		nbr += 0.5;
-	num = (int)nbr;
-	written = ft_print_digit(num);
-	if (written == -1)
-		return (-1);
-	count += written;
-	if (rep > 0)
-	{
-		written = print_dot();
-		if (written == -1)
-			return (-1);
-		count += written;
-	}
-	written = print_rest(nbr - num, rep);
-	if (written == -1)
-		return (-1);
-	return (count + written);
+	count1 += 1;
+	count2 += ft_print_digit(n / 10 % 10, fd);
+	count3 += ft_print_digit(n % 10, fd);
+	return (count1 + count2 + count3);
 }

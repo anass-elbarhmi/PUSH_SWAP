@@ -6,17 +6,22 @@
 /*   By: ael-barh <ael-barh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:12:41 by moslaoui          #+#    #+#             */
-/*   Updated: 2026/11/22 16:52:40 by ael-barh         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:20:56 by ael-barh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	bench_display(t_stack *A, t_options *opt, float init_disorder)
+void	bench_display(t_stack *a, t_options *opt, float init_disorder)
 {
-	ft_printf("[bench] disorder: %f%%\n", (init_disorder*100));
-	ft_printf("[bench] strategy: %s\n", algo_printer(opt->strategy));
-	ft_printf("[bench] total_ops: %d\n", A->op_count[TOTAL_OP]);
-	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n", A->op_count[S_A], A->op_count[S_B], A->op_count[S_S], A->op_count[P_A], A->op_count[P_B]);
-	ft_printf("[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n", A->op_count[R_A], A->op_count[R_B], A->op_count[R_R], A->op_count[RR_A], A->op_count[RR_B], A->op_count[RR_R]);
+	ft_dprintf(2, "[bench] disorder: %f%%\n", (init_disorder * 100));
+	ft_dprintf(2, "[bench] strategy: %s\n",
+		algo_printer(opt->strategy, init_disorder));
+	ft_dprintf(2, "[bench] total_ops: %d\n", a->op_count[TOTAL_OP]);
+	ft_dprintf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
+		a->op_count[S_A], a->op_count[S_B], a->op_count[S_S],
+		a->op_count[P_A], a->op_count[P_B]);
+	ft_dprintf(2, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
+		a->op_count[R_A], a->op_count[R_B], a->op_count[R_R],
+		a->op_count[RR_A], a->op_count[RR_B], a->op_count[RR_R]);
 }

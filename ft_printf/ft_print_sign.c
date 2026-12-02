@@ -6,13 +6,13 @@
 /*   By: moslaoui <moslaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 16:43:50 by moslaoui          #+#    #+#             */
-/*   Updated: 2026/11/14 10:28:16 by moslaoui         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:07:00 by ael-barh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_print_sign(void)
+int	ft_print_sign(int fd)
 {
-	return (ft_print_char('%'));
+	return (ft_print_char('%', fd));
 }

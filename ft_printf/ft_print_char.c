@@ -6,13 +6,13 @@
 /*   By: moslaoui <moslaoui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 18:10:32 by moslaoui          #+#    #+#             */
-/*   Updated: 2026/11/14 10:27:53 by moslaoui         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:07:00 by ael-barh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_print_char(char c)
+int	ft_print_char(char c, int fd)
 {
-	return (write(1, &c, 1));
+	return (write(fd, &c, 1));
 }

@@ -1,4 +1,51 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_to_stack.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ael-barh <ael-barh@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/22 10:34:50 by ael-barh          #+#    #+#             */
+/*   Updated: 2026/12/01 10:07:00 by ael-barh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
+
+static int	get_strategy(char *arg)
+{
+	if (ft_strcmp(arg, "--simple") == 0)
+		return (SIMPLE);
+	if (ft_strcmp(arg, "--medium") == 0)
+		return (MEDIUM);
+	if (ft_strcmp(arg, "--complex") == 0)
+		return (COMPLEX);
+	if (ft_strcmp(arg, "--adaptive") == 0)
+		return (ADAPTIVE);
+	return (-1);
+}
+
+static void	select_flags(char **argv, int argc, int *i, t_options *options)
+{
+	int	strategy;
+	int	found;
+
+	found = 0;
+	while (*i < argc)
+	{
+		if (ft_strcmp(argv[*i], "--bench") == 0 && !options->bench)
+			options->bench = 1;
+		else
+		{
+			strategy = get_strategy(argv[*i]);
+			if (strategy == -1 || found)
+				return ;
+			options->strategy = strategy;
+			found = 1;
+		}
+		(*i)++;
+	}
+}
 
 static int	parse_values(int argc, char **argv, int i, t_stack *stack)
 {

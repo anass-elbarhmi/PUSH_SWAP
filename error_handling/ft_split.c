@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ael-barh <ael-barh@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/22 10:34:50 by ael-barh          #+#    #+#             */
+/*   Updated: 2026/12/01 10:07:00 by ael-barh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static char	**words_alloc(char const *s, char sep, size_t n, char **p)
@@ -27,6 +39,7 @@ static char	**words_alloc(char const *s, char sep, size_t n, char **p)
 	}
 	return (p);
 }
+
 static char	**fill_strings(char **p, char const *s, char sep)
 {
 	size_t	i_init;
@@ -53,6 +66,7 @@ static char	**fill_strings(char **p, char const *s, char sep)
 	}
 	return (p);
 }
+
 char	**ft_split(char const *s, char sep)
 {
 	size_t	count_words;
