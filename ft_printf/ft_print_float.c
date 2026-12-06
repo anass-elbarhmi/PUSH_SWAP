@@ -6,7 +6,7 @@
 /*   By: ael-barh <ael-barh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:45:37 by moslaoui          #+#    #+#             */
-/*   Updated: 2026/12/01 10:07:00 by ael-barh         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:48:52 by ael-barh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	ft_print_float(double f, int fd)
 	}
 	n = (int)(f * 100 + 0.5);
 	count1 += ft_print_digit(n / 100, fd);
-	if (write(1, ".", 1) == -1)
+	if (write(fd, ".", 1) == -1)
 		return (-1);
 	count1 += 1;
 	count2 += ft_print_digit(n / 10 % 10, fd);
