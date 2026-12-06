@@ -27,7 +27,7 @@
 15. [Project structure](#project-structure)
 16. [Implementation notes](#implementation-notes)
 17. [Contributions](#contributions)
-18. [Resources and use of AI](#resources-and-use-of-ai)
+18. [Resources](#resources)
 
 ---
 
