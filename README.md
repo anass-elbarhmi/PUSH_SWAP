@@ -2,8 +2,10 @@
 
 # Push_swap
 
-**Sorting integers with two stacks, a restricted instruction set, and a focus on algorithmic complexity.**
+[Read the subject (PDF)](resources/push_swap_subject.pdf)
 
+**Sorting integers with two stacks, a restricted instruction set, and a focus on algorithmic complexity.**
+?
 `C` · `Algorithms` · `Linked Lists` · `Time & Space Complexity` · `Unix I/O` · `Makefile`
 
 ## Table of contents
