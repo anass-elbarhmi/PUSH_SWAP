@@ -807,7 +807,7 @@ This project was developed collaboratively:
 
 ---
 
-## Resources and use of AI
+## Resources
 
 ### Technical references
 
